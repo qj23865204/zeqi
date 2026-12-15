@@ -1,0 +1,38 @@
+name: Build Patched Jar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-jar:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build fat jar (frontend included)
+        run: .\gradlew.bat bootJar --no-daemon --console=plain
+
+      - name: List jar outputs
+        run: dir build\libs
+
+      - name: Upload jar artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeqi-patched-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
