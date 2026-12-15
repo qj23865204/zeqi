@@ -53,7 +53,7 @@ public class AiService {
     public static final String CONFIG_KEY_REASONING_EFFORT = "AI_REASONING_EFFORT";
     private static final Set<String> SUPPORTED_REASONING_EFFORTS = Set.of("none", "minimal", "low", "medium", "high", "xhigh");
     private static final int DEFAULT_TIMEOUT_SECONDS = 60;
-    private static final int DEFAULT_DEEP_TIMEOUT_SECONDS = 120;
+    private static final int DEFAULT_DEEP_TIMEOUT_SECONDS = 300; // 本地补丁：深度调用默认超时放宽
     private static final Pattern LEADING_THINK_BLOCK = Pattern.compile("(?is)^<think>.*?</think>\\s*");
     private static final Pattern API_VERSION_SEGMENT_PATTERN = Pattern.compile("(?i)(?:^|/)v\\d+(?:[a-z0-9._-]*)?(?:/|$)");
     private static final Pattern CODE_FENCE_START = Pattern.compile("(?is)^\\s*```(?:json)?\\s*");

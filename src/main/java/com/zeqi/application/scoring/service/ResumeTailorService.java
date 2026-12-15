@@ -50,8 +50,8 @@ import java.util.Set;
 @Service
 public class ResumeTailorService {
 
-    private static final int LLM_TIMEOUT_SECONDS = 120;
-    private static final int REPAIR_TIMEOUT_SECONDS = 60;
+    private static final int LLM_TIMEOUT_SECONDS = 300; // 本地补丁：放宽超时
+    private static final int REPAIR_TIMEOUT_SECONDS = 120; // 本地补丁：放宽修复重试超时
     private static final ObjectMapper TAILOR_MAPPER = new ObjectMapper().registerModule(new JavaTimeModule());
 
     @FunctionalInterface

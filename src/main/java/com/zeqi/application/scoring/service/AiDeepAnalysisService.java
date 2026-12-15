@@ -52,7 +52,7 @@ public class AiDeepAnalysisService {
     public static final String AI_DEEP_PROMPT_VERSION = "ai-deep-v2.1";
     public static final String INTERVIEW_PREP_PROMPT_VERSION = "interview-prep-v1.1";
     public static final String RESUME_TAILOR_PROMPT_VERSION = "resume-tailor-v1.2";
-    private static final int LLM_TIMEOUT_SECONDS = 120;
+    private static final int LLM_TIMEOUT_SECONDS = 300; // 本地补丁：高峰期大 JSON 生成 120s 不够，放宽到 300s
     private static final DateTimeFormatter DT_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private static final Pattern MASK_TOKEN_PATTERN = Pattern.compile("\\[已脱敏[^\\]]+]");
 
